@@ -220,16 +220,17 @@
         if (!state) return;
         renderLatestTrip();
         const summary = calculateSummary(state);
-        const activePeople = state.people.filter(person => !person.removed);
+        const visiblePeople = state.people.filter(person => !person.removed);
         const removedBalance = state.people.filter(person => person.removed).reduce((sum, person) => sum + summary[person.id].emaitza, 0);
-        const visibleSummary = Object.fromEntries(activePeople.map(person => [person.id, summary[person.id]]));
+        const visibleSummary = Object.fromEntries(visiblePeople.map(person => [person.id, summary[person.id]]));
         if (state.people.some(person => person.removed)) visibleSummary.__removed = { emaitza: removedBalance };
         const roundedValues = roundedBalances(visibleSummary);
         const balances = el('balanceList');
         const group = el('groupList');
         balances.replaceChildren();
         group.replaceChildren();
-        activePeople.forEach(person => {
+        const balanceCards = new Map();
+        visiblePeople.forEach(person => {
             const values = summary[person.id];
             const rounded = roundedValues[person.id];
             const card = document.createElement('li');
@@ -254,7 +255,7 @@
             value.id = 'emaitza-' + person.id;
             value.textContent = formatNumber(rounded);
             const label = document.createElement('span');
-            label.className = 'balance-label';
+            label.className = 'sr-only';
             label.textContent = rounded < 0 ? 'Gidatzea falta zaio' : rounded > 0 ? 'Dagokiona baino gehiago gidatu du' : 'Orekan';
             result.append(value, label);
             const details = document.createElement('details');
@@ -280,7 +281,7 @@
             initial.textContent = 'Hasierako saldoa: ' + formatNumber(openingBalance(state.opening[person.id])) + '. Excel-eko saldoak ez du bidaia-kontagailurik gehitzen.';
             details.append(toggle, initial, stats);
             card.append(heading, result, details);
-            balances.append(card);
+            balanceCards.set(person.id, card);
 
             const member = document.createElement('li');
             const memberHeading = document.createElement('div');
@@ -310,6 +311,22 @@
             actions.append(editButton, button);
             member.append(memberHeading, actions);
             group.append(member);
+        });
+        visiblePeople.sort((a, b) => Number(b.active) - Number(a.active)
+            || summary[a.id].emaitza - summary[b.id].emaitza
+            || a.name.localeCompare(b.name, 'eu'));
+        visiblePeople.forEach((person, index) => {
+            const card = balanceCards.get(person.id);
+            if (person.active) {
+                const rank = document.createElement('span');
+                rank.className = 'balance-rank';
+                const rankLabel = document.createElement('span');
+                rankLabel.className = 'sr-only';
+                rankLabel.textContent = 'Gidatzeko txanda ';
+                rank.append(rankLabel, String(index + 1));
+                card.prepend(rank);
+            }
+            balances.append(card);
         });
         if (state.people.some(person => person.removed) && roundedValues.__removed !== 0) {
             const removed = document.createElement('li');

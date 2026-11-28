@@ -14,7 +14,7 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
         } catch (_) {}
     </script>
-    <link rel="stylesheet" href="styles.css?v=25">
+    <link rel="stylesheet" href="styles.css?v=26">
 </head>
 <body>
     <div class="app-shell">
@@ -121,9 +121,8 @@
         <div class="screen-heading">
             <div><p class="eyebrow">ZURE TALDEA</p><h2 id="summaryTitle">Gidatze-balantzea</h2></div>
         </div>
-        <p class="screen-intro">Ikusi bakoitzaren balantzea. Zenbaki negatiboak gidatzea falta dela adierazten du.</p>
         <p id="latestTripNote" class="latest-trip-note" hidden aria-live="polite"></p>
-        <ul id="balanceList" class="balance-list" aria-label="Pertsona bakoitzaren gidatze-balantzea"></ul>
+        <ul id="balanceList" class="balance-list" role="list" aria-label="Gidatzeko txandaren araberako balantzeak"></ul>
         <details class="balance-help">
             <summary>Nola kalkulatzen da emaitza?</summary>
             <p>Emaitza = hasierako saldoa + gidatutako bidaiak − bidaia bakoitzeko 1 / parte-hartzaile kopurua (gidaria barne). Positiboa: dagokiona baino gehiago gidatu du. Negatiboa: gidatzea falta zaio. Adibidez, lau pertsonako bidaian gidariak +0,75 eta besteek −0,25 jasotzen dute.</p>
@@ -327,7 +326,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
     <script src="./firebase-config.js"></script>
-    <script src="./script.js?v=20"></script>
+    <script src="./script.js?v=21"></script>
     <script src="./cloud.js?v=26"></script>
 </body>
 </html>
