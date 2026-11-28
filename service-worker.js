@@ -1,11 +1,11 @@
-const CACHE_NAME = 'kotxea-shell-v35';
+const CACHE_NAME = 'kotxea-shell-v36';
 const SHELL_FILES = [
     './',
     './index.html',
     './styles.css',
-    './styles.css?v=26',
+    './styles.css?v=27',
     './script.js',
-    './script.js?v=21',
+    './script.js?v=22',
     './cloud.js',
     './cloud.js?v=26',
     './firebase-config.js',
