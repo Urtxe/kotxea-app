@@ -255,7 +255,7 @@
             value.id = 'emaitza-' + person.id;
             value.textContent = formatNumber(rounded);
             const label = document.createElement('span');
-            label.className = 'sr-only';
+            label.className = 'balance-label';
             label.textContent = rounded < 0 ? 'Gidatzea falta zaio' : rounded > 0 ? 'Dagokiona baino gehiago gidatu du' : 'Orekan';
             result.append(value, label);
             const details = document.createElement('details');

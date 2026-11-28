@@ -89,15 +89,16 @@ main { flex: 1; padding: 24px 16px; }
 
 .balance-list, .group-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .balance-card { display: grid; align-items: center; gap: 8px 12px; min-width: 0; padding: 12px; border: 1px solid var(--borde); border-radius: 16px; background: var(--panel); box-shadow: var(--sombra); }
-.balance-card[data-person-id] { grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 6rem); }
+.balance-card[data-person-id] { grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 6rem); row-gap: 4px; }
 .balance-rank { display: grid; place-items: center; min-height: 2rem; border-radius: 8px; background: var(--superficie); color: var(--texto); font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .balance-card > .person-heading { grid-column: 2; min-width: 0; }
 .balance-card h3 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
 .person-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .archived-label { padding: 2px 7px; border-radius: 6px; background: #28354a; color: var(--tinta-suave); font-size: .72rem; }
 :root[data-theme="light"] .archived-label { background: #edf1f6; }
-.balance-result { grid-column: 3; min-width: 0; text-align: right; }
-.balance-value { display: block; font-size: 1.5rem; font-family: Consolas, "Courier New", monospace; font-variant-numeric: tabular-nums; line-height: 1.2; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.balance-result { display: contents; text-align: right; }
+.balance-value { grid-column: 3; min-width: 0; font-size: 1.5rem; font-family: Consolas, "Courier New", monospace; font-variant-numeric: tabular-nums; line-height: 1.2; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.balance-label { grid-column: 2 / -1; font-size: .8rem; overflow-wrap: anywhere; }
 .balance-card[data-balance="negative"] .balance-result { color: var(--saldo-negativo); }
 .balance-card[data-balance="positive"] .balance-result { color: var(--saldo-positivo); }
 .balance-card[data-balance="balanced"] .balance-result { color: var(--saldo-equilibrado); }
