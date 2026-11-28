@@ -88,18 +88,20 @@ main { flex: 1; padding: 24px 16px; }
 #appStatus:not(:empty), #startupWarning { margin: 0 0 20px; border: 1px solid var(--borde); border-left: 3px solid var(--verde-laboral); border-radius: 10px; background: var(--panel); padding: 12px; font-size: .88rem; box-shadow: var(--sombra); overflow-wrap: anywhere; }
 
 .balance-list, .group-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.balance-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 12px; min-width: 0; padding: 16px; border: 1px solid var(--borde); border-radius: 16px; background: var(--panel); box-shadow: var(--sombra); }
-.balance-card h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.balance-card { display: grid; align-items: center; gap: 8px 12px; min-width: 0; padding: 12px; border: 1px solid var(--borde); border-radius: 16px; background: var(--panel); box-shadow: var(--sombra); }
+.balance-card[data-person-id] { grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 6rem); }
+.balance-rank { display: grid; place-items: center; min-height: 2rem; border-radius: 8px; background: var(--superficie); color: var(--texto); font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.balance-card > .person-heading { grid-column: 2; min-width: 0; }
+.balance-card h3 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
 .person-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .archived-label { padding: 2px 7px; border-radius: 6px; background: #28354a; color: var(--tinta-suave); font-size: .72rem; }
 :root[data-theme="light"] .archived-label { background: #edf1f6; }
-.balance-result { min-width: 0; text-align: right; }
-.balance-value { display: block; font-size: 2rem; font-family: Consolas, "Courier New", monospace; font-variant-numeric: tabular-nums; line-height: 1.2; letter-spacing: -.04em; overflow-wrap: anywhere; }
-.balance-label { display: block; margin-top: 3px; font-size: .8rem; }
+.balance-result { grid-column: 3; min-width: 0; text-align: right; }
+.balance-value { display: block; font-size: 1.5rem; font-family: Consolas, "Courier New", monospace; font-variant-numeric: tabular-nums; line-height: 1.2; letter-spacing: -.04em; overflow-wrap: anywhere; }
 .balance-card[data-balance="negative"] .balance-result { color: var(--saldo-negativo); }
 .balance-card[data-balance="positive"] .balance-result { color: var(--saldo-positivo); }
 .balance-card[data-balance="balanced"] .balance-result { color: var(--saldo-equilibrado); }
-.balance-card details { grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid var(--borde); font-size: .82rem; }
+.balance-card details { grid-column: 1 / -1; padding-top: 6px; border-top: 1px solid var(--borde); font-size: .82rem; }
 .balance-card summary { color: var(--tinta-suave); }
 .trip-stats { display: grid; gap: 8px; margin: 14px 0 0; }
 .trip-stats div { display: flex; justify-content: space-between; gap: 12px; }
@@ -267,8 +269,9 @@ footer a { color: var(--acento); font-weight: bold; text-underline-offset: 3px; 
     .group-list li { align-items: stretch; flex-direction: column; }
     .group-list .person-actions { justify-content: flex-start; }
     .group-list .person-actions button { flex: 1 1 auto; }
-    .balance-card { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); padding: 14px; }
-    .balance-value { font-size: 1.7rem; }
+    .balance-list { gap: 8px; }
+    .balance-card[data-person-id] { grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 5rem); column-gap: 8px; }
+    .balance-value { font-size: 1.3rem; }
     /* Keep table semantics while stacking labelled cells for narrow screens. */
     #historialaTaula, #historialaTaula tbody { display: block; }
     #historialaTaula thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
